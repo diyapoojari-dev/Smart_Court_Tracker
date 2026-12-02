@@ -1,0 +1,24 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: smartcourt-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: local_root_change_me
+      MYSQL_DATABASE: smart_court_tracker
+      MYSQL_USER: smartcourt_user
+      MYSQL_PASSWORD: local_db_change_me
+    ports: ["3306:3306"]
+    volumes: ["smartcourt_mysql:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-plocal_root_change_me"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    container_name: smartcourt-redis
+    restart: unless-stopped
+    ports: ["6379:6379"]
+volumes:
+  smartcourt_mysql:

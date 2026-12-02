@@ -1,0 +1,28 @@
+
+# Smart Court Tracker - private files
+.env
+.env.*
+!.env.example
+/web_push_public_key.txt
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.pem
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+credentials.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins*
